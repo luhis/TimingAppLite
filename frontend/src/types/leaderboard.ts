@@ -12,6 +12,14 @@ export const CompetitionStatus = {
 export type CompetitionStatus =
   (typeof CompetitionStatus)[keyof typeof CompetitionStatus];
 
+const competitionStatusValues: readonly string[] =
+  Object.values(CompetitionStatus);
+
+export const isCompetitionStatus = (
+  value: unknown,
+): value is CompetitionStatus =>
+  typeof value === "string" && competitionStatusValues.includes(value);
+
 export type CompetitionFromApi = {
   readonly id: string;
   readonly active: CompetitionStatus;
@@ -40,9 +48,11 @@ export type LeaderboardItem = LeaderboardItemFromApi & {
   readonly _index: number;
 };
 
+export type LeaderboardCell = string | number | boolean | null | undefined;
+
 export type LeaderboardItemFromApi = {
   readonly classname: string;
-} & Record<string, string | number | undefined>;
+} & Readonly<Record<string, LeaderboardCell>>;
 
 export type LeaderboardPayload = Override<
   LeaderboardPayloadFromApi,

@@ -407,6 +407,10 @@ describe("stringifyCell", () => {
     expect(stringifyCell(42)).toBe("42");
   });
 
+  test("converts boolean to string", () => {
+    expect(stringifyCell(false)).toBe("false");
+  });
+
   test("returns trimmed string as-is", () => {
     expect(stringifyCell("abc")).toBe("abc");
   });

@@ -150,14 +150,15 @@ test("aborts an old result request and ignores its late response", async () => {
 });
 
 test("does not compare updates with the previous leaderboard during a switch", async () => {
-  const pending = Promise.withResolvers<
-    Awaited<ReturnType<typeof fetchLeaderboard>>
-  >();
-  jest.mocked(fetchLeaderboard).mockImplementation((_, id) =>
-    id === "2"
-      ? pending.promise
-      : Promise.resolve({ columns: [], items: [row] }),
-  );
+  const pending =
+    Promise.withResolvers<Awaited<ReturnType<typeof fetchLeaderboard>>>();
+  jest
+    .mocked(fetchLeaderboard)
+    .mockImplementation((_, id) =>
+      id === "2"
+        ? pending.promise
+        : Promise.resolve({ columns: [], items: [row] }),
+    );
   const { result } = renderHook(() =>
     useLeaderboardData("competition", "", true, isFavourite, "Event", notify),
   );
@@ -178,12 +179,9 @@ test("does not compare updates with the previous leaderboard during a switch", a
   });
   const update = { ...row, test1: "31" };
   act(() => result.current.handleRowUpdate([update]));
-  expect(notify).toHaveBeenCalledWith(
-    [update],
-    isFavourite,
-    "Event",
-    [newBaseline],
-  );
+  expect(notify).toHaveBeenCalledWith([update], isFavourite, "Event", [
+    newBaseline,
+  ]);
 });
 
 test("reports leaderboard load errors", async () => {

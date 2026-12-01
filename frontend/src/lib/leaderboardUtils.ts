@@ -1,13 +1,13 @@
 import type {
   FilterState,
+  LeaderboardCell,
   LeaderboardItem,
   LeaderboardPayloadFromApi,
   LeaderboardSummary,
 } from "../types/leaderboard";
 
-export const stringifyCell = (
-  value: string | number | null | undefined,
-): string => (!value && value !== 0 ? "" : String(value).trim());
+export const stringifyCell = (value: LeaderboardCell): string =>
+  value === null || value === undefined ? "" : String(value).trim();
 
 export const rowSearchText = (item: LeaderboardItem): string =>
   Object.values(item)

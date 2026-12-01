@@ -18,6 +18,7 @@ import { createEventSiteNameLookup } from "../lib/eventSiteNames";
 import { fetchEventLeaderboard } from "../lib/leaderboardApi";
 import { retryWithBackoff } from "../lib/retryWithBackoff";
 import type {
+  LeaderboardCell,
   LeaderboardColumn,
   LeaderboardItemFromApi,
 } from "../types/leaderboard";
@@ -28,13 +29,57 @@ type EventListData = {
   readonly items: readonly LeaderboardItemFromApi[];
 };
 
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === "object" && value !== null;
+
+const isLeaderboardCell = (value: unknown): value is LeaderboardCell =>
+  typeof value === "string" ||
+  typeof value === "number" ||
+  typeof value === "boolean" ||
+  value === null ||
+  value === undefined;
+
+const mapLeaderboardColumn = (value: unknown): LeaderboardColumn | null => {
+  if (!isRecord(value)) {
+    return null;
+  }
+  return typeof value.name === "string" && typeof value.label === "string"
+    ? { name: value.name, label: value.label }
+    : null;
+};
+
+const mapLeaderboardItem = (value: unknown): LeaderboardItemFromApi | null => {
+  if (!isRecord(value)) {
+    return null;
+  }
+
+  const cells = Object.fromEntries(
+    Object.entries(value).filter((entry): entry is [string, LeaderboardCell] =>
+      isLeaderboardCell(entry[1]),
+    ),
+  );
+  return {
+    classname: typeof value.classname === "string" ? value.classname : "",
+    ...cells,
+  };
+};
+
 const mapEventListNode = (node: {
   readonly columns?: unknown;
   readonly items?: unknown;
-}): EventListData => ({
-  columns: (node.columns as readonly LeaderboardColumn[]) ?? [],
-  items: (node.items as readonly LeaderboardItemFromApi[]) ?? [],
-});
+}): EventListData => {
+  const columns = Array.isArray(node.columns)
+    ? node.columns
+        .map(mapLeaderboardColumn)
+        .filter((column): column is LeaderboardColumn => column !== null)
+    : [];
+  const items = Array.isArray(node.items)
+    ? node.items
+        .map(mapLeaderboardItem)
+        .filter((item): item is LeaderboardItemFromApi => item !== null)
+    : [];
+  return { columns, items };
+};
 
 const EventListPage = (
   props: Readonly<PageProps<Queries.EventListPageQueryQuery>>,

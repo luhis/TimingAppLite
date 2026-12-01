@@ -14,6 +14,9 @@ const setInstallPrompt = (prompt: InstallPromptEvent | null) => {
   updates.dispatchEvent(new Event("change"));
 };
 
+const isInstallPromptEvent = (event: Event): event is InstallPromptEvent =>
+  "prompt" in event && typeof event.prompt === "function";
+
 export const initializeInstallPrompt = () => {
   if (typeof window === "undefined" || initialized) {
     return;
@@ -21,12 +24,12 @@ export const initializeInstallPrompt = () => {
   initialized = true;
 
   window.addEventListener("beforeinstallprompt", (event) => {
-    if (!("prompt" in event) || typeof event.prompt !== "function") {
+    if (!isInstallPromptEvent(event)) {
       return;
     }
 
     event.preventDefault();
-    setInstallPrompt(event as InstallPromptEvent);
+    setInstallPrompt(event);
   });
   window.addEventListener("appinstalled", () => setInstallPrompt(null));
 };
