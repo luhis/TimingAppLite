@@ -74,6 +74,15 @@ export default [
     },
   },
   {
+    files: ['**/*.tsx'],
+    languageOptions: {
+      parserOptions: {
+        // Gatsby's Babel preset uses the classic JSX runtime.
+        jsxPragma: 'React',
+      },
+    },
+  },
+  {
     files: ['*.js'],
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'off',
