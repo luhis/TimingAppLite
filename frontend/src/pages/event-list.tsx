@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { graphql, PageProps, type HeadFC } from "gatsby";
-import startCase from "lodash/startCase";
+import { startCase } from "@s-libs/micro-dash";
 import {
   Container,
   Heading,

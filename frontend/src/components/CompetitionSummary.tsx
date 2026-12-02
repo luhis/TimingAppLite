@@ -1,5 +1,5 @@
 import * as React from "react";
-import startCase from "lodash/startCase";
+import { startCase } from "@s-libs/micro-dash";
 import { Tag } from "react-bulma-components";
 
 import {
