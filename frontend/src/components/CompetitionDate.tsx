@@ -15,7 +15,7 @@ export const CompetitionDate = ({ date }: CompetitionDateProps) => {
 
   if (date.toDateString() === today.toDateString()) {
     return (
-      <Icon className="is-size-4" title="Today">
+      <Icon className="is-size-4 ml-2" title="Today">
         🗓️
       </Icon>
     );
@@ -23,7 +23,7 @@ export const CompetitionDate = ({ date }: CompetitionDateProps) => {
 
   if (date > today && date.getTime() - today.getTime() < ONE_WEEK_MS) {
     return (
-      <Icon className="is-size-4" title="Soon">
+      <Icon className="is-size-4 ml-2" title="Soon">
         🔜
       </Icon>
     );

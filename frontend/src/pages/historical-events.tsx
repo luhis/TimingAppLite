@@ -10,7 +10,6 @@ import {
 } from "react-bulma-components";
 import { diffDate, newValidDate } from "ts-date";
 
-import { CompetitionDate } from "../components/CompetitionDate";
 import { CompetitionSummary } from "../components/CompetitionSummary";
 import { Navbar } from "../components/Navbar";
 import { SeoHead } from "../components/SeoHead";
@@ -65,11 +64,8 @@ const HistoricalEventsPage = (
                   <CompetitionSummary
                     competition={competition}
                     siteName={siteNames.get(competition.id)}
+                    date={competition.dateddmmyyyy}
                   />
-                  <span>
-                    &nbsp;
-                    <CompetitionDate date={competition.dateddmmyyyy} />
-                  </span>
                   <span className="has-text-grey is-size-7 ml-auto">
                     {competition.dateddmmyyyy.toLocaleDateString("en-gb")}
                   </span>

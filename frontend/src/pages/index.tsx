@@ -10,7 +10,6 @@ import {
 } from "react-bulma-components";
 import { addMonth, diffDate, newValidDate } from "ts-date";
 
-import { CompetitionDate } from "../components/CompetitionDate";
 import { CompetitionSummary } from "../components/CompetitionSummary";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
@@ -67,10 +66,9 @@ const IndexPage = (props: Readonly<PageProps<Queries.IndexPageQueryQuery>>) => {
                   <CompetitionSummary
                     competition={competition}
                     siteName={siteNames.get(competition.id)}
+                    date={competition.dateddmmyyyy}
                   />
                   <span className="has-text-grey is-size-7 ml-auto">
-                    <CompetitionDate date={competition.dateddmmyyyy} />
-                    &nbsp;
                     {competition.dateddmmyyyy.toLocaleDateString("en-gb")}
                   </span>
                 </Panel.Block>
