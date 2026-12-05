@@ -66,9 +66,6 @@ const HistoricalEventsPage = (
                     siteName={siteNames.get(competition.id)}
                     date={competition.dateddmmyyyy}
                   />
-                  <span className="has-text-grey is-size-7 ml-auto">
-                    {competition.dateddmmyyyy.toLocaleDateString("en-gb")}
-                  </span>
                 </Panel.Block>
               ))}
             </Panel>

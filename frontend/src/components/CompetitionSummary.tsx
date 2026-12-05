@@ -29,10 +29,11 @@ export const CompetitionSummary = ({
       </Tag>
       <CompetitionDate date={date} />
     </span>
-    <span className="has-text-weight-medium">
-      {competition.name}
-      <span className="is-block has-text-grey is-size-7">
-        Club: {startCase(siteName ?? "") || "—"}
+    <span className="is-flex-grow-1">
+      <span className="is-block has-text-weight-medium">{competition.name}</span>
+      <span className="is-flex is-align-items-center has-text-grey is-size-7">
+        <span>Club: {startCase(siteName ?? "") || "—"}</span>
+        <span className="ml-auto">{date.toLocaleDateString("en-gb")}</span>
       </span>
     </span>
   </>
