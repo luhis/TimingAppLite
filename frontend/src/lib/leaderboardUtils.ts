@@ -62,30 +62,23 @@ export const mergeRowsByEntry = (
   existingRows: readonly LeaderboardItem[],
   incomingRows: readonly LeaderboardItem[],
 ): readonly LeaderboardItem[] => {
-  const incomingByKey = incomingRows.reduce<Record<string, LeaderboardItem>>(
-    (allRows, row) => {
+  const incomingByKey = new Map(
+    incomingRows.flatMap((row) => {
       const key = getEntryKey(row);
-      return key ? { ...allRows, [key]: row } : allRows;
-    },
-    {},
+      return key ? [[key, row] as const] : [];
+    }),
   );
 
   const mergedExistingRows = existingRows.map((row) => {
-    const key = getEntryKey(row);
-    return key ? (incomingByKey[key] ?? row) : row;
+    return incomingByKey.get(getEntryKey(row)) ?? row;
   });
 
-  const existingKeys = mergedExistingRows.reduce<Record<string, true>>(
-    (keys, row) => {
-      const key = getEntryKey(row);
-      return key ? { ...keys, [key]: true } : keys;
-    },
-    {},
-  );
+  const existingKeys = new Set(mergedExistingRows.map(getEntryKey));
 
-  const appendedRows = incomingRows.filter(
-    (row) => getEntryKey(row) && !existingKeys[getEntryKey(row)],
-  );
+  const appendedRows = incomingRows.filter((row) => {
+    const key = getEntryKey(row);
+    return key !== "" && !existingKeys.has(key);
+  });
 
   return [...mergedExistingRows, ...appendedRows].sort(
     (a, b) => a._index - b._index,
