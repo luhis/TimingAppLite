@@ -24,8 +24,11 @@ export const CompetitionSummary = ({
       <Tag
         color={competitionStatusColor(competition.active)}
         className="competition-status-tag is-flex-shrink-0 is-justify-content-center"
+        title={competitionStatusLabel(competition.active)}
       >
-        {competitionStatusLabel(competition.active)}
+        <span className="competition-status-label">
+          {competitionStatusLabel(competition.active)}
+        </span>
       </Tag>
       <CompetitionDate date={date} />
     </span>
