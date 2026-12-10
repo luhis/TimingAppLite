@@ -14,11 +14,11 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="11.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
-    <PackageReference Include="Microsoft.DotNet.ILCompiler" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageReference Include="Microsoft.DotNet.ILCompiler" Version="11.0.1" />
     <PackageReference Include="Microsoft.OpenApi" Version="3.11.1" />
-    <PackageReference Include="Scalar.AspNetCore" Version="3.4.3" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.4.4" />
   </ItemGroup>
 
   <ItemGroup>
