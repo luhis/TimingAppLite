@@ -71,9 +71,9 @@
   integrity sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw==
 
 "@babel/compat-data@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-8.1.5.tgz#917a3dc2415bde29f62cc2a8254ad134107b02c4"
-  integrity sha512-TxpR6ijt8re3zdg0iKFzL7IENTGVOc5x4/dMx7uZbOiOocycU4sFEZ4ZPo9LSq8gq3Wur3np1MyTqxeSa2gg4A==
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-8.1.7.tgz#e2d5ca8930582840cfdcb2d0040df1119db662b9"
+  integrity sha512-gOxeOLcQCvKeFPhzN1Z4prY+x5nHSCOPEj5Qs7VgL5LwVum2EMzh0C+cgNM02LHhSaJFIQu69LcHwF0cQqKixQ==
 
 "@babel/core@^7.14.0", "@babel/core@^7.20.12", "@babel/core@^7.23.9", "@babel/core@^7.24.4", "@babel/core@^7.27.4":
   version "7.29.17"
@@ -97,18 +97,18 @@
     semver "^6.3.1"
 
 "@babel/core@^8.0.0":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/core/-/core-8.1.5.tgz#9f2bc7136e90ef61649ba8ce955ed1ede4ba4d5c"
-  integrity sha512-dBFtRw4siLWYIs59nSIwq8aCVjAADJa1Y/J26p1Wo5DOn0dZP946eXqHcqG3+vsHPF7qsJNLHBkRvzB9nOW23w==
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/core/-/core-8.1.7.tgz#d82f5a0825268ec1fb07009fa17bec872e6991f8"
+  integrity sha512-H8ZCZ7iq4Gh+CMe14cf2MiA3njhQ+ko5L8fKphEsIsdAsCtM1wpaujpdWMOEcLvkzNaeDM7XTmpVR9n6eBTDAw==
   dependencies:
     "@babel/code-frame" "^8.1.5"
-    "@babel/generator" "^8.1.5"
+    "@babel/generator" "^8.1.7"
     "@babel/helper-compilation-targets" "^8.1.5"
-    "@babel/helpers" "^8.1.5"
-    "@babel/parser" "^8.1.5"
+    "@babel/helpers" "^8.1.7"
+    "@babel/parser" "^8.1.7"
     "@babel/template" "^8.1.5"
-    "@babel/traverse" "^8.1.5"
-    "@babel/types" "^8.1.5"
+    "@babel/traverse" "^8.1.7"
+    "@babel/types" "^8.1.6"
     "@types/convert-source-map" "^2.0.0"
     "@types/gensync" "^1.0.5"
     convert-source-map "^2.0.0"
@@ -139,16 +139,16 @@
     "@jridgewell/trace-mapping" "^0.3.28"
     jsesc "^3.0.2"
 
-"@babel/generator@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/generator/-/generator-8.1.5.tgz#22abc79d8ccc2a6d0678288525a51141cbbce4d3"
-  integrity sha512-0/OWwu+QyJEgM8YXfJ9UVgoDY9JxsqD+Ue8aVvfdgjbknxbWXDGlYB4ZLF+5O+16oOxj5GZTPa72PQM1pASNSQ==
+"@babel/generator@^8.1.7":
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/generator/-/generator-8.1.7.tgz#cc27a6786851db67628aabca9532de3a54f0ff57"
+  integrity sha512-BGGMnGRsBUHcsM4Eewvp+h91frMJed7e4naevi08i1DjhvsNbd3HYE/cOYxbk5IJn+cb678CSdoUXzwZaeEPCA==
   dependencies:
-    "@babel/parser" "^8.1.5"
-    "@babel/types" "^8.1.5"
+    "@babel/parser" "^8.1.7"
+    "@babel/types" "^8.1.6"
     "@jridgewell/gen-mapping" "0.4.0-beta.0"
     "@jridgewell/trace-mapping" "^0.3.31"
-    "@types/jsesc" "^2.5.0"
+    "@types/jsesc" "^3.0.3"
     jsesc "^3.0.2"
 
 "@babel/helper-annotate-as-pure@^7.27.1", "@babel/helper-annotate-as-pure@^7.27.3", "@babel/helper-annotate-as-pure@^7.29.7":
@@ -218,10 +218,10 @@
   resolved "https://registry.yarnpkg.com/@babel/helper-globals/-/helper-globals-7.29.17.tgz#6bbfd1baba66b70e212dfd23cfe960783e3d3ed6"
   integrity sha512-SeQUwFlH8hH1vjUmBFeqwxt6Nsjp01MKEZOtZPJ86lpA4GBdb/o0dShjC+Awf7v74/+84KIL1RiJ4TOJj6gU+A==
 
-"@babel/helper-globals@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/helper-globals/-/helper-globals-8.1.5.tgz#f2bbc4df039dabb94a39e168f8b0ff2de483a1e1"
-  integrity sha512-gT1y8qmSMjjwPYN+2KfnQhEwRLOqxUQaH/iYSkNX+GNzeAY42S/j8ZalzPs9+lJ0SebL3TYqN36JtDQe19LQcA==
+"@babel/helper-globals@^8.1.7":
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/helper-globals/-/helper-globals-8.1.7.tgz#c2275ea18255a740bacede43fed4cf0f62567410"
+  integrity sha512-2JrqTL6rVuypSl7S124PRHaqZd1oKcwpoK+jCC27YSE0ecHLKL1SV/ZkqXj3nEAK3VoH411VwHfrFL17ynzm5Q==
 
 "@babel/helper-member-expression-to-functions@^7.28.5", "@babel/helper-member-expression-to-functions@^7.29.7":
   version "7.29.7"
@@ -355,13 +355,13 @@
     "@babel/template" "^7.29.17"
     "@babel/types" "^7.29.17"
 
-"@babel/helpers@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/helpers/-/helpers-8.1.5.tgz#b098e21f40c1db4c611e4df842727befc403653b"
-  integrity sha512-5zrfe5e2MpzmB172667S2TvOPEaE7KNRcGv5JLeMnIU9EUyAWAX/7Jb4wEZhCCbTM058WkVCXiQRtyBxbVn+NA==
+"@babel/helpers@^8.1.7":
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/helpers/-/helpers-8.1.7.tgz#43736d11323b4f19da29955b9b3ee8419a79d30e"
+  integrity sha512-WSnQkvkKU8K/SciO987DPknKrtugHtQUr3MW//OwVrETSetqyGpi2phl+R4Urtawha9gjYhF3bRANdGm1ayOEQ==
   dependencies:
     "@babel/template" "^8.1.5"
-    "@babel/types" "^8.1.5"
+    "@babel/types" "^8.1.6"
 
 "@babel/highlight@^7.10.4":
   version "7.25.9"
@@ -380,12 +380,12 @@
   dependencies:
     "@babel/types" "^7.29.17"
 
-"@babel/parser@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-8.1.5.tgz#6e7e95590dc1241853ebde782b64000a1043b812"
-  integrity sha512-pP3FUZPDnwLHcOIRwVV18efLXxgU/b8NeRTqV/MEzKVNS4L+YmYZCFZfhTK+bG5L0WXRzbPabt12PnmVo18GgQ==
+"@babel/parser@^8.1.5", "@babel/parser@^8.1.7":
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-8.1.7.tgz#155a96403911de0bb99dadec5c3fb1c949492f25"
+  integrity sha512-IeoTsDpexObyay4A7bgKja/7NjfJ1rJiDylxwudtKuNwDB9LTjZfe+KCzqIGVL4hIr6QGAdpPWtiJwZdaivP/Q==
   dependencies:
-    "@babel/types" "^8.1.5"
+    "@babel/types" "^8.1.6"
 
 "@babel/plugin-bugfix-firefox-class-in-computed-class-key@^7.28.5":
   version "7.28.5"
@@ -1245,17 +1245,17 @@
     "@babel/types" "^7.29.17"
     debug "^4.3.1"
 
-"@babel/traverse@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/traverse/-/traverse-8.1.5.tgz#f99b966888649ac744501bad59dc2fc7bb24044e"
-  integrity sha512-isbSapmIVe8ZgZqPLJ5HDBJyMMDm50GaWDbrk1Lq/TC/76Ua+1dFC2dsRFLM1R0PCBWLsynZyzHuWO30Ps+4Kg==
+"@babel/traverse@^8.1.5", "@babel/traverse@^8.1.7":
+  version "8.1.7"
+  resolved "https://registry.yarnpkg.com/@babel/traverse/-/traverse-8.1.7.tgz#b503f0f826f86c6b4c1d5fdf1ca7d15573d77063"
+  integrity sha512-JJGX5jD+gImwx9/CeeWQ2xwiGBF+axs6uSsQOxuLuyYJx+v+zo33f6biDfnaSU5wpegcp8j2bIL2Cmw9LX2FXQ==
   dependencies:
     "@babel/code-frame" "^8.1.5"
-    "@babel/generator" "^8.1.5"
-    "@babel/helper-globals" "^8.1.5"
-    "@babel/parser" "^8.1.5"
+    "@babel/generator" "^8.1.7"
+    "@babel/helper-globals" "^8.1.7"
+    "@babel/parser" "^8.1.7"
     "@babel/template" "^8.1.5"
-    "@babel/types" "^8.1.5"
+    "@babel/types" "^8.1.6"
     obug "^3.0.0"
 
 "@babel/types@^7.0.0", "@babel/types@^7.16.8", "@babel/types@^7.20.7", "@babel/types@^7.27.3", "@babel/types@^7.28.2", "@babel/types@^7.28.6", "@babel/types@^7.29.17", "@babel/types@^7.29.7", "@babel/types@^7.4.4":
@@ -1266,10 +1266,10 @@
     "@babel/helper-string-parser" "^7.29.17"
     "@babel/helper-validator-identifier" "^7.29.17"
 
-"@babel/types@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/types/-/types-8.1.5.tgz#bff20590c5dfa0d9b848af7bb06c1658a597b243"
-  integrity sha512-mhkINmhKZEvtLntIA9t/ZT1x+1ESsywcPqoJz8gYfJLyn7R4MPiJrXTWb0u6dC0l3ztVmZTUirvs6GpIRq1StQ==
+"@babel/types@^8.1.5", "@babel/types@^8.1.6":
+  version "8.1.6"
+  resolved "https://registry.yarnpkg.com/@babel/types/-/types-8.1.6.tgz#280fc9b5217ae7e84a6accc666832c2f284944e6"
+  integrity sha512-lEAb30uuZWs3Ws32qKeh6nWBFz5j9z+Ek8U64bNGkK1VDfd262tjPEFd6c11N9nHFvFGEnAEDTgYcM5VV+AQdA==
   dependencies:
     "@babel/helper-string-parser" "^8.1.5"
     "@babel/helper-validator-identifier" "^8.1.5"
@@ -2135,65 +2135,76 @@
   resolved "https://registry.npmjs.org/@lmdb/lmdb-win32-x64/-/lmdb-win32-x64-2.5.3.tgz"
   integrity sha512-cK+Elf3RjEzrm3SerAhrFWL5oQAsZSJ/LmjL1joIpTfEP1etJJ9CTRvdaV6XLYAxaEkfdhk/9hOvHLbR9yIhCA==
 
-"@microsoft/applicationinsights-analytics-js@3.4.6":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-analytics-js/-/applicationinsights-analytics-js-3.4.6.tgz#3cef81b5c6d7ad53f1b078b1ed108cfb0a70ab5f"
-  integrity sha512-KOvJg5cDIP5EC27qrgiF5+cx/Ah5TJ1B1ImPbvzkxzQ+HI7FMNfKf5hHsQljJmI1Z6jjLckZtMmo//s5uxyg0g==
+"@microsoft/applicationinsights-analytics-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-analytics-js/-/applicationinsights-analytics-js-3.4.7.tgz#5d1991c717337895f921195e595d7ef3cb452925"
+  integrity sha512-yx/LI04Axr6OI1ILVVX62QlZsf7D2mn6OzzZfTo7wm7swb74mRPmNr0WCt/luwTVLXe+lMWB8ys2O8YBeGPD/Q==
   dependencies:
-    "@microsoft/applicationinsights-core-js" "3.4.6"
+    "@microsoft/applicationinsights-core-js" "3.4.7"
     "@microsoft/applicationinsights-shims" "3.0.1"
     "@microsoft/dynamicproto-js" "^2.0.3"
     "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
 
-"@microsoft/applicationinsights-cfgsync-js@3.4.6":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-cfgsync-js/-/applicationinsights-cfgsync-js-3.4.6.tgz#43cefce1a6589c4b8f957c19cf8bacc9dadef2b9"
-  integrity sha512-UstnIciZfBA8xzmOfmr7iXkkuTllo8RxsaAJP7B66rnIS96AyTUV9jxQfH5xi2amrIRcE+6eiHANlKSGQM1jcw==
+"@microsoft/applicationinsights-cfgsync-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-cfgsync-js/-/applicationinsights-cfgsync-js-3.4.7.tgz#c1c70aca2e5fb5c7485ec1226815f6664fd9143d"
+  integrity sha512-eSEV1kughVRqNFym6Js99uFmO+mbkh1CfCofFfwWXLc7kGOCuRCIgsGFiIaD0C95EYyetzNPLDZhtAvdWac0uA==
   dependencies:
-    "@microsoft/applicationinsights-core-js" "3.4.6"
-    "@microsoft/applicationinsights-shims" "3.0.1"
-    "@microsoft/dynamicproto-js" "^2.0.3"
-    "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
-    "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
-
-"@microsoft/applicationinsights-channel-js@3.4.6":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-channel-js/-/applicationinsights-channel-js-3.4.6.tgz#16d4daf8f1f13f15ce0ede7e58dc82ab6c936d82"
-  integrity sha512-cDCDsQqvd6/4bp5X4f/IRDmiBRaHEcLxFefVkqb9nUPslXeA62NXloGBXK4CtRfN43ULg3R7NM/atY4TkzC3iw==
-  dependencies:
-    "@microsoft/applicationinsights-core-js" "3.4.6"
+    "@microsoft/applicationinsights-core-js" "3.4.7"
     "@microsoft/applicationinsights-shims" "3.0.1"
     "@microsoft/dynamicproto-js" "^2.0.3"
     "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
 
-"@microsoft/applicationinsights-core-js@3.4.6":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-core-js/-/applicationinsights-core-js-3.4.6.tgz#7cacb025af1cca3b9245140eb328b09fac70f5b9"
-  integrity sha512-YPvGUCgcpQa0MkUnJAcWi/SPDBabAohXSoa85c/GDkFiXWPsjihN8RcVj43r5I6nY4Y3+gHRvGVT6hBPTumKJg==
+"@microsoft/applicationinsights-channel-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-channel-js/-/applicationinsights-channel-js-3.4.7.tgz#bd31a8db79568e9a724a4a9d0f6a52de6c54cae4"
+  integrity sha512-UrzEOFEcJVI9SODUlyWB8G9MkUwyKVQekHRNw/gTdd9oCMmSoVg9l6qbE7kII0FCztDCfoLdE4vLt2/jqi4PQA==
+  dependencies:
+    "@microsoft/applicationinsights-core-js" "3.4.7"
+    "@microsoft/applicationinsights-shims" "3.0.1"
+    "@microsoft/dynamicproto-js" "^2.0.3"
+    "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
+    "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
+
+"@microsoft/applicationinsights-core-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-core-js/-/applicationinsights-core-js-3.4.7.tgz#48545571294282ab77717c87ba7dc9137081dc04"
+  integrity sha512-RKFZa1MU8uNygE8n3EtqFbpZVC2zXUR6Nlo0rMkFH8uOdPOTm4EPgkA0/yz+tE7QcSzsZwnd1KbKgL9i87b6fA==
   dependencies:
     "@microsoft/applicationinsights-shims" "3.0.1"
     "@microsoft/dynamicproto-js" "^2.0.3"
     "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
 
-"@microsoft/applicationinsights-dependencies-js@3.4.6":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-dependencies-js/-/applicationinsights-dependencies-js-3.4.6.tgz#976963c35bd08d4d09840bbfdc775f6ab201237e"
-  integrity sha512-8VUgZmGrin8DSlBxbpxSooPgY1tHfWLeuaBTymJj+E9Tz6jZZNGBl84/dsRD5janLrw4z2/wxLREvhsBS8StfQ==
+"@microsoft/applicationinsights-dependencies-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-dependencies-js/-/applicationinsights-dependencies-js-3.4.7.tgz#5b08bc830c05d3dda9dc628bc13c204bc798eb66"
+  integrity sha512-CALB81MMVjMjGIyZY9IK7RC20R3dz5qh36LeLhZDO6pHy052aacempzRgcyaR+xPWwUEmxMoOpjUwpvIvM6fKg==
   dependencies:
-    "@microsoft/applicationinsights-core-js" "3.4.6"
+    "@microsoft/applicationinsights-core-js" "3.4.7"
     "@microsoft/applicationinsights-shims" "3.0.1"
     "@microsoft/dynamicproto-js" "^2.0.3"
     "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
 
-"@microsoft/applicationinsights-properties-js@3.4.6":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-properties-js/-/applicationinsights-properties-js-3.4.6.tgz#361256088b9bab8a9f066423cbe346800ceeccde"
-  integrity sha512-AqT4Z4DBQzjYFpCqcREXLuOBmFEeuG/tpY+ECDTRdmcsxbw99oLeqvvrBMi5sOBzNpvXFZFtS+b+lBUD2FzaqQ==
+"@microsoft/applicationinsights-osplugin-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-osplugin-js/-/applicationinsights-osplugin-js-3.4.7.tgz#6fd40d213a7c7f8294a3ff50074241fa94305cfe"
+  integrity sha512-PDWhsJs7khK/YkBEEcQiduXNMwsDhCs1I7WJoqRUMrubFEa7aMdovWUtD425YbPoSFZp3p5+O0zHPqggTn85Kw==
   dependencies:
-    "@microsoft/applicationinsights-core-js" "3.4.6"
+    "@microsoft/applicationinsights-core-js" "3.4.7"
+    "@microsoft/applicationinsights-shims" "3.0.1"
+    "@microsoft/dynamicproto-js" "^2.0.3"
+    "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
+    "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
+
+"@microsoft/applicationinsights-properties-js@3.4.7":
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-properties-js/-/applicationinsights-properties-js-3.4.7.tgz#3a41f170758d94e9e8c1d3cb840b78142f0f2be5"
+  integrity sha512-yjNikCR2nUPpDFwKGTWoT1R6IlYugzREtNl69E4BjRqajT/mhhdtqsmgfG23noSzOUtkNb2eArpaHcfW46aeRg==
+  dependencies:
+    "@microsoft/applicationinsights-core-js" "3.4.7"
     "@microsoft/applicationinsights-shims" "3.0.1"
     "@microsoft/dynamicproto-js" "^2.0.3"
     "@nevware21/ts-utils" ">= 0.14.0 < 2.x"
@@ -2206,16 +2217,17 @@
     "@nevware21/ts-utils" ">= 0.9.4 < 2.x"
 
 "@microsoft/applicationinsights-web@^3.4.3":
-  version "3.4.6"
-  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-web/-/applicationinsights-web-3.4.6.tgz#a128db187d40be65de26bcd332dfd542609a54cb"
-  integrity sha512-qcdl7D7a/PnkoQNo1ZZIrb+U72fRHnvV1X0APufPuCJ27GO/4HHJ+gc5LpTCwk/Ar3GL9jxeZmZlZGUz5FU6YQ==
+  version "3.4.7"
+  resolved "https://registry.yarnpkg.com/@microsoft/applicationinsights-web/-/applicationinsights-web-3.4.7.tgz#014717b46ac1219ce5bbd5aa867a3e1ef554a68b"
+  integrity sha512-hh12XW/+ocDGEioRJKLk1hfYEbUbuPFieilpyjdTwIcqOsZI00fwSebifBee0KEJyKzFwm18otS3aj7TNqHKAQ==
   dependencies:
-    "@microsoft/applicationinsights-analytics-js" "3.4.6"
-    "@microsoft/applicationinsights-cfgsync-js" "3.4.6"
-    "@microsoft/applicationinsights-channel-js" "3.4.6"
-    "@microsoft/applicationinsights-core-js" "3.4.6"
-    "@microsoft/applicationinsights-dependencies-js" "3.4.6"
-    "@microsoft/applicationinsights-properties-js" "3.4.6"
+    "@microsoft/applicationinsights-analytics-js" "3.4.7"
+    "@microsoft/applicationinsights-cfgsync-js" "3.4.7"
+    "@microsoft/applicationinsights-channel-js" "3.4.7"
+    "@microsoft/applicationinsights-core-js" "3.4.7"
+    "@microsoft/applicationinsights-dependencies-js" "3.4.7"
+    "@microsoft/applicationinsights-osplugin-js" "3.4.7"
+    "@microsoft/applicationinsights-properties-js" "3.4.7"
     "@microsoft/applicationinsights-shims" "3.0.1"
     "@microsoft/dynamicproto-js" "^2.0.3"
     "@nevware21/ts-async" ">= 0.5.5 < 0.6.0"
@@ -2306,9 +2318,9 @@
     "@nevware21/ts-utils" ">= 0.12.2 < 2.x"
 
 "@nevware21/ts-utils@>= 0.12.2 < 2.x", "@nevware21/ts-utils@>= 0.14.0 < 2.x", "@nevware21/ts-utils@>= 0.9.4 < 2.x":
-  version "0.16.0"
-  resolved "https://registry.yarnpkg.com/@nevware21/ts-utils/-/ts-utils-0.16.0.tgz#e4a39c8eb122e78112315c79a00916238b7f3c4c"
-  integrity sha512-DDln15VUBSw5JjJlNno1UCSzgAGzHHklm7u695jXDCzwSn7W2F7B2VYHwLLcT1cOWQQBQAJK6e2/Y8oTG+W0Ig==
+  version "0.20.1"
+  resolved "https://registry.yarnpkg.com/@nevware21/ts-utils/-/ts-utils-0.20.1.tgz#60ac4be7be9b6be5b1adb5e6b2a9ac160f41a521"
+  integrity sha512-84IQnSgknK4gmTIv9+Llr3CsXTWlSwvshLrT4ddAoXUsCYiVoJ1ZZw+YMsk9h48iITU03fl7/EyQAWbtlhu4mg==
 
 "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
   version "5.1.1-v1"
@@ -3089,10 +3101,10 @@
     "@types/tough-cookie" "*"
     parse5 "^7.0.0"
 
-"@types/jsesc@^2.5.0":
-  version "2.5.1"
-  resolved "https://registry.yarnpkg.com/@types/jsesc/-/jsesc-2.5.1.tgz#c34defc608ec94b68dc6a12a581b440942c6d503"
-  integrity sha512-9VN+6yxLOPLOav+7PwjZbxiID2bVaeq0ED4qSQmdQTdjnXJSaCVKTR58t15oqH1H5t8Ng2ZX1SabJVoN9Q34bw==
+"@types/jsesc@^3.0.3":
+  version "3.0.3"
+  resolved "https://registry.yarnpkg.com/@types/jsesc/-/jsesc-3.0.3.tgz#7b21f8edcdf84d28cff0d750ceaa8df4504168ac"
+  integrity sha512-YZZ9ZOAiiSVC6KApWd/fTCDTdTOOMiRU4Lq3/VSmXNPse8IvCVOn5kYRRLu900Ub1lTPurVZFI5unEqLDJR7wg==
 
 "@types/json-schema@*", "@types/json-schema@^7.0.15", "@types/json-schema@^7.0.4", "@types/json-schema@^7.0.5", "@types/json-schema@^7.0.8", "@types/json-schema@^7.0.9":
   version "7.0.15"
@@ -4465,9 +4477,9 @@ base64id@2.0.0, base64id@~2.0.0:
   integrity sha512-lGe34o6EHj9y3Kts9R4ZYs/Gr+6N7MCaMlIFA3F1R2O5/m7K06AxfSeO5530PEERE6/WyEg3lsuyw4GHlPZHog==
 
 baseline-browser-mapping@^2.11.37:
-  version "2.11.42"
-  resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.42.tgz#ddd58ec14b92216df248938d64c944594841ae47"
-  integrity sha512-zZavzWoNo65+3gcv5AQetEgQ86Rbsge3QPe3wjQFjl1D4/mYzqreOR6DkE0SMMBqYr95w0mLi+69+V0SSeOStQ==
+  version "2.11.44"
+  resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.44.tgz#fe622137f53b0def4f979493662b55ec3dddb564"
+  integrity sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==
 
 better-opn@^2.1.1:
   version "2.1.1"
@@ -4760,9 +4772,9 @@ caniuse-api@^3.0.0:
     lodash.uniq "^4.5.0"
 
 caniuse-lite@^1.0.0, caniuse-lite@^1.0.30001787, caniuse-lite@^1.0.30001826:
-  version "1.0.30001830"
-  resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001830.tgz#292c5c39cc0e1a58331612390b71814a2a1c8a45"
-  integrity sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==
+  version "1.0.30001833"
+  resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001833.tgz#3eae310a0d9eb5093ca468bb89b337c091e9f9ad"
+  integrity sha512-XJcnnYFV24XmwtjzSWuL0kXxIzVT7o7V3FQevoF/jfMn4AYLhr3FGXAzUwyS82mXyVW6X9i9rb4SgB/jUPPYFA==
 
 capital-case@^1.0.4:
   version "1.0.4"
@@ -5773,9 +5785,9 @@ ee-first@1.1.1:
   integrity sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==
 
 electron-to-chromium@^1.5.486:
-  version "1.5.501"
-  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.501.tgz#2560702fa9b4df469e33393821dfe72d703f0571"
-  integrity sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==
+  version "1.5.506"
+  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.506.tgz#1a677973df3061d6fdc28c25e592d83bb23277ba"
+  integrity sha512-JhFskueBono6E/zOUXtRaCigBZ/jMcHXk5xhm3yIoQxTTSjmtff89uj8JbI7xUxRYuTJ5FhArUlfqF1MkD+wjw==
 
 emittery@^0.13.1:
   version "0.13.1"
@@ -9755,9 +9767,9 @@ node-object-hash@^2.3.10:
   integrity sha512-jY5dPJzw6NHd/KPSfPKJ+IHoFS81/tJ43r34ZeNMXGzCOM8jwQDCD12HYayKIB6MuznrnqIYy2e891NA2g0ibA==
 
 node-releases@^2.0.64:
-  version "2.0.67"
-  resolved "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.67.tgz#4bbbc6e43763cc180da7c4ad76437dc8222f639c"
-  integrity sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg==
+  version "2.0.69"
+  resolved "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.69.tgz#f20925a596924ad77b783792f53b02314e65b81a"
+  integrity sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==
 
 normalize-path@^2.1.1:
   version "2.1.1"
