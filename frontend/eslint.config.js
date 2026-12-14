@@ -3,6 +3,7 @@ import typescriptParser from '@typescript-eslint/parser';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import functional from "eslint-plugin-functional";
+import jest from 'eslint-plugin-jest';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import globals from 'globals';
 
@@ -87,5 +88,12 @@ export default [
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'off',
     },
+  },
+  {
+    ...jest.configs['flat/recommended'],
+    files: [
+      '**/*.test.{js,jsx,ts,tsx}',
+      '**/*.spec.{js,jsx,ts,tsx}',
+    ],
   },
 ];
