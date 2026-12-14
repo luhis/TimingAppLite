@@ -40,7 +40,7 @@ function readStaticWebAppConnectSrc(file: string): string[] {
   );
 }
 
-function assertWssCounterpartForEachHttpsBackend(origins: string[]) {
+function getWssCounterpartCheck(origins: string[]) {
   const httpsBackendHosts = origins
     .filter(
       (origin) =>
@@ -48,9 +48,12 @@ function assertWssCounterpartForEachHttpsBackend(origins: string[]) {
     )
     .map((origin) => origin.replace("https://", ""));
 
-  httpsBackendHosts.forEach((host) => {
-    expect(origins).toContain(`wss://${host}`);
-  });
+  return {
+    httpsBackendHosts,
+    missingWssCounterparts: httpsBackendHosts.filter(
+      (host) => !origins.includes(`wss://${host}`),
+    ),
+  };
 }
 
 describe("Content-Security-Policy connect-src", () => {
@@ -87,13 +90,17 @@ describe("Content-Security-Policy connect-src", () => {
   });
 
   it("allows a wss:// upgrade for every azurewebsites.net/azurecontainerapps.io backend in gatsby-ssr.js", () => {
-    assertWssCounterpartForEachHttpsBackend(readGatsbySsrConnectSrc());
+    const check = getWssCounterpartCheck(readGatsbySsrConnectSrc());
+    expect(check.httpsBackendHosts).not.toHaveLength(0);
+    expect(check.missingWssCounterparts).toEqual([]);
   });
 
   it("allows a wss:// upgrade for every azurewebsites.net/azurecontainerapps.io backend in static/staticwebapp.config.json", () => {
-    assertWssCounterpartForEachHttpsBackend(
+    const check = getWssCounterpartCheck(
       readStaticWebAppConnectSrc("static/staticwebapp.config.json"),
     );
+    expect(check.httpsBackendHosts).not.toHaveLength(0);
+    expect(check.missingWssCounterparts).toEqual([]);
   });
 
   it("keeps gatsby-ssr.js and static/staticwebapp.config.json connect-src origins in sync", () => {
