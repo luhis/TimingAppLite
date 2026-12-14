@@ -144,10 +144,16 @@ public partial class ApiClient(IHttpClientFactory httpClientFactory, IMemoryCach
         {
             sb.Append(buffer, 0, read);
             var match = SiteNameRegex().Match(sb.ToString());
-            if (match.Success)
+            if (match.Success && match.Index + match.Length < sb.Length)
             {
                 return match.Groups[1].Value;
             }
+        }
+
+        var finalMatch = SiteNameRegex().Match(sb.ToString());
+        if (finalMatch.Success)
+        {
+            return finalMatch.Groups[1].Value;
         }
 
         throw new InvalidOperationException("sitename not found in event list");

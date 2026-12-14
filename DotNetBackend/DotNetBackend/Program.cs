@@ -22,7 +22,10 @@ builder.Services.AddSingleton(sp =>
     return new SiteNameCache(Path.GetFullPath(path, contentRoot));
 });
 builder.Services.AddSingleton<IApiClient, ApiClient>();
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient(string.Empty).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate | DecompressionMethods.Brotli
+});
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<LeaderboardService>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<LeaderboardService>());

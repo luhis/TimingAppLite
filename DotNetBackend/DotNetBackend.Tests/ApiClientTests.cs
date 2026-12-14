@@ -358,6 +358,21 @@ public class ApiClientTests : IDisposable
         result.Should().Be("MyRaceTrack");
     }
 
+    [Theory]
+    [InlineData("&other=1")]
+    [InlineData("\"")]
+    [InlineData("")]
+    public async Task GetSiteName_WaitsForCompleteValue_WhenSplitAcrossReads(string suffix)
+    {
+        var html = new string('x', 4096 - "sitename=Partial".Length) + "sitename=PartialTrack" + suffix;
+        var handler = new StubHttpHandler(System.Text.Encoding.UTF8.GetBytes(html), "text/html");
+        var client = CreateClient(handler);
+
+        var result = await client.GetSiteName(1, TestContext.Current.CancellationToken);
+
+        result.Should().Be("PartialTrack");
+    }
+
     [Fact]
     public async Task GetSiteName_ThrowsWhenSiteNameNotFound()
     {
