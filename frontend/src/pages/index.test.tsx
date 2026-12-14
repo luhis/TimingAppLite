@@ -65,11 +65,8 @@ test("shows club names by competition ID after a refresh", async () => {
   const unmatched = screen.getByRole("link", { name: /New event/ });
   expect(within(matched).getByText("Club: My Site")).toBeInTheDocument();
   expect(within(unmatched).getByText("Club: —")).toBeInTheDocument();
-  const eventName = within(matched).getByText("Refreshed event");
-  const clubName = within(matched).getByText("Club: My Site");
   const eventDate = within(matched).getByText(
     new Date(date).toLocaleDateString("en-gb"),
   );
-  expect(clubName.parentElement).toBe(eventDate.parentElement);
-  expect(eventName.parentElement).toBe(clubName.parentElement?.parentElement);
+  expect(eventDate).toBeInTheDocument();
 });

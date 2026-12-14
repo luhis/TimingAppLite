@@ -1,4 +1,4 @@
-import { renderHook, act } from "@testing-library/react";
+import { renderHook, act, waitFor } from "@testing-library/react";
 
 import { trackException } from "../lib/appInsights";
 import { signalRHubUrl, useLeaderboardStream } from "./useLeaderboardStream";
@@ -380,13 +380,12 @@ describe("useLeaderboardStream", () => {
       { initialProps: { leaderboardId: "lb-1" } },
     );
 
-    await act(async () => {
-      rerender({ leaderboardId: "lb-2" });
-      await Promise.resolve();
-    });
+    rerender({ leaderboardId: "lb-2" });
 
-    expect(mockBuild).toHaveBeenCalledTimes(2);
-    expect(mockStop).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(mockBuild).toHaveBeenCalledTimes(2);
+      expect(mockStop).toHaveBeenCalledTimes(1);
+    });
     expect(mockWithUrl).toHaveBeenLastCalledWith(
       expect.stringContaining("leaderboardId=lb-2"),
       expect.anything(),
@@ -439,19 +438,16 @@ describe("useLeaderboardStream", () => {
     const error = new Error("connection failed");
     mockStart.mockRejectedValue(error);
 
-    // eslint-disable-next-line @typescript-eslint/await-thenable -- act returns a thenable at runtime even for sync callbacks
-    await act(() => {
-      renderHook(() =>
-        useLeaderboardStream(
-          "comp-1",
-          "lb-1",
-          true,
-          jest.fn(),
-          jest.fn(),
-          jest.fn(),
-        ),
-      );
-    });
+    renderHook(() =>
+      useLeaderboardStream(
+        "comp-1",
+        "lb-1",
+        true,
+        jest.fn(),
+        jest.fn(),
+        jest.fn(),
+      ),
+    );
 
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- expect.objectContaining returns any
     const expected = expect.objectContaining({
@@ -460,7 +456,9 @@ describe("useLeaderboardStream", () => {
       competitionId: "comp-1",
       leaderboardId: "lb-1",
     });
-    expect(mockTrackException).toHaveBeenCalledWith(error, expected);
+    await waitFor(() => {
+      expect(mockTrackException).toHaveBeenCalledWith(error, expected);
+    });
   });
 
   test("reports errors when stopping a connection", async () => {
@@ -477,14 +475,13 @@ describe("useLeaderboardStream", () => {
       ),
     );
 
-    await act(async () => {
-      unmount();
-      await Promise.resolve();
-    });
+    unmount();
 
-    expect(mockTrackException).toHaveBeenCalledWith(error, {
-      signalRHubUrl,
-      phase: "stop",
+    await waitFor(() => {
+      expect(mockTrackException).toHaveBeenCalledWith(error, {
+        signalRHubUrl,
+        phase: "stop",
+      });
     });
   });
 });

@@ -33,9 +33,8 @@ test("renders section and result rows and toggles the selected favourite", () =>
   expect(
     screen.getByText("Class A", { selector: ".section-row td" }),
   ).toHaveAttribute("colspan", "3");
-  const row = screen.getByText("Alice").closest("tr");
-  expect(row).not.toBeNull();
-  const button = within(row!).getByTitle("Remove from favourites");
+  const row = screen.getByRole("row", { name: /Alice/ });
+  const button = within(row).getByTitle("Remove from favourites");
   expect(button).toHaveTextContent("★");
   fireEvent.click(button);
   expect(onToggleFavourite).toHaveBeenCalledWith("5");

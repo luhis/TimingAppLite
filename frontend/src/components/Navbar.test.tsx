@@ -32,6 +32,7 @@ describe("Navbar", () => {
     try {
       render(<Navbar />);
       const burger = screen.getByRole("button");
+      // eslint-disable-next-line testing-library/no-node-access -- verify the Bulma responsive menu class
       const menu = screen.getByText("Current Events").closest(".navbar-menu");
       expect(burger).not.toHaveClass("is-active");
       expect(menu).not.toHaveClass("is-active");
@@ -56,7 +57,9 @@ describe("Navbar", () => {
       const event = installEvent(prompt);
 
       render(<Navbar />);
-      expect(screen.queryByRole("button", { name: /install pwa/i })).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: /install pwa/i }),
+      ).not.toBeInTheDocument();
       act(() => {
         window.dispatchEvent(event);
       });
@@ -68,7 +71,9 @@ describe("Navbar", () => {
       fireEvent.click(installButton);
 
       await waitFor(() => expect(prompt).toHaveBeenCalledTimes(1));
-      expect(screen.queryByRole("button", { name: /install pwa/i })).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: /install pwa/i }),
+      ).not.toBeInTheDocument();
     },
   );
 
@@ -78,11 +83,11 @@ describe("Navbar", () => {
       window.dispatchEvent(event);
     });
 
-    const firstPage = render(<Navbar />);
+    const { unmount } = render(<Navbar />);
     expect(
       screen.getByRole("button", { name: /install pwa/i }),
     ).toBeInTheDocument();
-    firstPage.unmount();
+    unmount();
     render(<Navbar />);
     expect(
       screen.getByRole("button", { name: /install pwa/i }),
@@ -91,7 +96,9 @@ describe("Navbar", () => {
     act(() => {
       window.dispatchEvent(new Event("appinstalled"));
     });
-    expect(screen.queryByRole("button", { name: /install pwa/i })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: /install pwa/i }),
+    ).not.toBeInTheDocument();
   });
 
   test("reports a prompt failure and allows a new browser prompt", async () => {
@@ -111,7 +118,9 @@ describe("Navbar", () => {
           error,
         );
       });
-      expect(screen.queryByRole("button", { name: /install pwa/i })).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: /install pwa/i }),
+      ).not.toBeInTheDocument();
 
       act(() => {
         window.dispatchEvent(installEvent(jest.fn()));

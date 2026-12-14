@@ -5,6 +5,8 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import functional from "eslint-plugin-functional";
 import graphqlPlugin from '@graphql-eslint/eslint-plugin';
 import jest from 'eslint-plugin-jest';
+import jestDom from 'eslint-plugin-jest-dom';
+import testingLibrary from 'eslint-plugin-testing-library';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import globals from 'globals';
 
@@ -112,6 +114,20 @@ export default [
   },
   {
     ...jest.configs['flat/recommended'],
+    files: [
+      '**/*.test.{js,jsx,ts,tsx}',
+      '**/*.spec.{js,jsx,ts,tsx}',
+    ],
+  },
+  {
+    ...testingLibrary.configs['flat/react'],
+    files: [
+      '**/*.test.{js,jsx,ts,tsx}',
+      '**/*.spec.{js,jsx,ts,tsx}',
+    ],
+  },
+  {
+    ...jestDom.configs['flat/recommended'],
     files: [
       '**/*.test.{js,jsx,ts,tsx}',
       '**/*.spec.{js,jsx,ts,tsx}',

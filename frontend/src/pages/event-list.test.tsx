@@ -40,12 +40,10 @@ test("shows matched site names after refreshing the event list", async () => {
 
   render(<EventListPage {...props} />);
 
-  const matchedRow = (await screen.findByText("Matched")).closest("tr");
-  const unmatchedRow = screen.getByText("Unmatched").closest("tr");
-  expect(matchedRow).not.toBeNull();
-  expect(unmatchedRow).not.toBeNull();
-  expect(within(matchedRow!).getByText("My Site")).toBeInTheDocument();
-  expect(within(unmatchedRow!).getByText("—")).toBeInTheDocument();
+  const matchedRow = await screen.findByRole("row", { name: /Matched/ });
+  const unmatchedRow = screen.getByRole("row", { name: /Unmatched/ });
+  expect(within(matchedRow).getByText("My Site")).toBeInTheDocument();
+  expect(within(unmatchedRow).getByText("—")).toBeInTheDocument();
   expect(
     screen.getByRole("columnheader", { name: "Club Name" }),
   ).toBeInTheDocument();
