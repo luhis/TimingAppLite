@@ -132,7 +132,7 @@ test("aborts an old result request and ignores its late response", async () => {
     useLeaderboardData("competition", "", true, isFavourite, "Event", notify),
   );
   await waitFor(() => expect(fetchLeaderboard).toHaveBeenCalledTimes(1));
-  const oldSignal = jest.mocked(fetchLeaderboard).mock.calls[0][2];
+  const oldSignal = jest.mocked(fetchLeaderboard).mock.calls[0]?.[2];
   act(() => result.current.changeLeaderboard("2"));
   await waitFor(() =>
     expect(result.current.leaderboardState.status).toBe("success"),

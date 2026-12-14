@@ -35,8 +35,9 @@ export const createEventSiteNameLookup = (
       (competition) =>
         competition.name === name && competition.dateddmmyyyy === date,
     );
-    return matches.length === 1
-      ? (namesById.get(matches[0].competitionId) ?? null)
+    const match = matches.at(0);
+    return matches.length === 1 && match
+      ? (namesById.get(match.competitionId) ?? null)
       : null;
   };
 };

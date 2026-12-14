@@ -201,20 +201,19 @@ describe("useEntrantNotifications", () => {
     test("reports the changed test even when a higher-numbered test already has a result", async () => {
       const { result } = renderHook(() => useEntrantNotifications());
 
-      const rows: LeaderboardItem[] = [
-        {
-          _index: 0,
-          entry: "5",
-          driver: "Alice",
-          pos: "1",
-          classname: "Class A",
-          test1: "48.2 47.9 48.1  TOT=96",
-          test2: "60.0 59.1 58.2  TOT=117.3",
-          test3: "42.6 42.1 WT=70.7  TOT=84.7",
-          test4: "57.0 55.9 55.8  TOT=111.7",
-        },
-      ];
-      const previousRows = [{ ...rows[0], test2: "" }];
+      const row: LeaderboardItem = {
+        _index: 0,
+        entry: "5",
+        driver: "Alice",
+        pos: "1",
+        classname: "Class A",
+        test1: "48.2 47.9 48.1  TOT=96",
+        test2: "60.0 59.1 58.2  TOT=117.3",
+        test3: "42.6 42.1 WT=70.7  TOT=84.7",
+        test4: "57.0 55.9 55.8  TOT=111.7",
+      };
+      const rows: LeaderboardItem[] = [row];
+      const previousRows: LeaderboardItem[] = [{ ...row, test2: "" }];
       const isFavourite = (entry: string) => entry === "5";
 
       await act(async () => {
@@ -238,7 +237,7 @@ describe("useEntrantNotifications", () => {
     test("does not notify for missing, empty, or unchanged test values", async () => {
       const { result } = renderHook(() => useEntrantNotifications());
 
-      const rows = [
+      const rows: LeaderboardItem[] = [
         { ...makeRow("1", "Alice"), test1: "" },
         { ...makeRow("2", "Bob"), test1: undefined },
         makeRow("3", "Charlie"),
@@ -262,12 +261,13 @@ describe("useEntrantNotifications", () => {
 
     test("includes every changed non-empty test in one notification", async () => {
       const { result } = renderHook(() => useEntrantNotifications());
-      const previousRows = [
-        { ...makeRow("1", "Alice"), test2: "", test3: "old" },
-      ];
-      const rows = [
-        { ...previousRows[0], test1: "50", test2: "60", test3: "" },
-      ];
+      const previousRow: LeaderboardItem = {
+        ...makeRow("1", "Alice"),
+        test2: "",
+        test3: "old",
+      };
+      const previousRows: LeaderboardItem[] = [previousRow];
+      const rows = [{ ...previousRow, test1: "50", test2: "60", test3: "" }];
 
       await act(async () => {
         result.current.notifyIfFavourite(

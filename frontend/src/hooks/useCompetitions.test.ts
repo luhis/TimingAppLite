@@ -28,7 +28,7 @@ test("keeps build-time competitions and reports a failed refresh", async () => {
         error,
       ),
     );
-    expect(result.current[0].name).toBe("Original event");
+    expect(result.current[0]?.name).toBe("Original event");
   } finally {
     warn.mockRestore();
   }
@@ -40,9 +40,9 @@ test("aborts an in-flight refresh when the page unmounts", async () => {
   const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
   try {
     const { unmount } = renderHook(() => useCompetitions(initialNodes));
-    const signal = jest.mocked(retryWithBackoff).mock.calls[0][1];
+    const signal = jest.mocked(retryWithBackoff).mock.calls[0]?.[1];
     unmount();
-    expect(signal.aborted).toBe(true);
+    expect(signal?.aborted).toBe(true);
     await act(async () => {
       pending.reject(new Error("Aborted"));
       await Promise.resolve();

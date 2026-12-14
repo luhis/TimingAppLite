@@ -37,10 +37,10 @@ describe("API JSON responses", () => {
       .mockResolvedValue(new Response("MyTrack"));
 
     await expect(fetchCompetitionSiteName("1495")).resolves.toBe("MyTrack");
-    expect(request.mock.calls[0][0]).toContain(
+    expect(request.mock.calls[0]?.[0]).toContain(
       "/API/1/Competitions/1495/SiteName",
     );
-    expect(request.mock.calls[0][1]).toEqual({ signal: undefined });
+    expect(request.mock.calls[0]?.[1]).toEqual({ signal: undefined });
   });
 });
 
