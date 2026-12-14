@@ -3,6 +3,7 @@ import typescriptParser from '@typescript-eslint/parser';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import functional from "eslint-plugin-functional";
+import graphqlPlugin from '@graphql-eslint/eslint-plugin';
 import jest from 'eslint-plugin-jest';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import globals from 'globals';
@@ -87,6 +88,26 @@ export default [
     files: ['*.js'],
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'off',
+    },
+  },
+  {
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    processor: graphqlPlugin.processor,
+  },
+  {
+    files: ['**/*.graphql'],
+    languageOptions: {
+      parser: graphqlPlugin.parser,
+    },
+    plugins: {
+      '@graphql-eslint': graphqlPlugin,
+    },
+    rules: {
+      // Gatsby generates its schema at build time, so these checks stay schema-independent.
+      '@graphql-eslint/lone-executable-definition': 'error',
+      '@graphql-eslint/no-anonymous-operations': 'error',
+      '@graphql-eslint/no-duplicate-fields': 'error',
+      '@graphql-eslint/unique-input-field-names': 'error',
     },
   },
   {
