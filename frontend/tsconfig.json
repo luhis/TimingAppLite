@@ -16,5 +16,6 @@
     "src/**/*",
     "*.ts",
     "*.tsx"
-  ]
+  ],
+  "exclude": ["eslint.config.ts"]
 }
