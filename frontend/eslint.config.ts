@@ -141,9 +141,11 @@ export default [
   },
   {
     files: ['eslint.config.ts'],
-    rules: {
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
+    languageOptions: {
+      parserOptions: {
+        project: false,
+      },
     },
+    rules: typescriptEslint.configs['disable-type-checked'].rules,
   },
 ];
