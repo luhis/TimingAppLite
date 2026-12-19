@@ -7491,17 +7491,17 @@ gatsby-parcel-config@1.16.0:
     "@parcel/transformer-js" "2.8.3"
     "@parcel/transformer-json" "2.8.3"
 
-gatsby-plugin-google-gtag@^5.16.0:
+gatsby-plugin-google-gtag@5.16.0:
   version "5.16.0"
-  resolved "https://registry.npmjs.org/gatsby-plugin-google-gtag/-/gatsby-plugin-google-gtag-5.16.0.tgz"
+  resolved "https://registry.yarnpkg.com/gatsby-plugin-google-gtag/-/gatsby-plugin-google-gtag-5.16.0.tgz#8fe09a5f33f95f4a44daa4153b97a17556f4009a"
   integrity sha512-UAUIiPowIDByfyOmhVH4YstA3yPlw4/1JWr3aLs0UWi1O3JE3qubGFSQ3glqtgxm5Fi0fvTkbiuHrRBlT6WD7A==
   dependencies:
     "@babel/runtime" "^7.20.13"
     minimatch "^3.1.2"
 
-gatsby-plugin-manifest@^5.16.0:
+gatsby-plugin-manifest@5.16.0:
   version "5.16.0"
-  resolved "https://registry.npmjs.org/gatsby-plugin-manifest/-/gatsby-plugin-manifest-5.16.0.tgz"
+  resolved "https://registry.yarnpkg.com/gatsby-plugin-manifest/-/gatsby-plugin-manifest-5.16.0.tgz#5462f503d3eb5121c4d8ac751bc706829b51a840"
   integrity sha512-2lGnuA0Vg09yOKJIF2edTkXmtUhXNupWFDV2OIk2j2dP52P0Ezg4pLYYtM4UdtGpgqirMvwHRhgVxH/LElKHUg==
   dependencies:
     "@babel/runtime" "^7.20.13"
@@ -7510,7 +7510,7 @@ gatsby-plugin-manifest@^5.16.0:
     semver "^7.5.3"
     sharp "^0.32.6"
 
-gatsby-plugin-offline@^6.16.0:
+gatsby-plugin-offline@6.16.0:
   version "6.16.0"
   resolved "https://registry.yarnpkg.com/gatsby-plugin-offline/-/gatsby-plugin-offline-6.16.0.tgz#a1bfd6b4642499f0bce369280f0f430e454f9926"
   integrity sha512-sJTkDrRHL/zmds0VGpFylXk4bnYW/IiWxYVPNwHpMhFWfny8TmR8hQ6Z8iC3C2ba6+Q+UsO1Sw5lom4fklDIyg==
@@ -7540,9 +7540,9 @@ gatsby-plugin-page-creator@^5.16.0:
     globby "^11.1.0"
     lodash "^4.17.21"
 
-gatsby-plugin-preact@^7.16.0:
+gatsby-plugin-preact@7.16.0:
   version "7.16.0"
-  resolved "https://registry.npmjs.org/gatsby-plugin-preact/-/gatsby-plugin-preact-7.16.0.tgz"
+  resolved "https://registry.yarnpkg.com/gatsby-plugin-preact/-/gatsby-plugin-preact-7.16.0.tgz#bb6c1b3866ace000b3c38910563e86c2c815f99a"
   integrity sha512-R1hZ4Bovc3b5IKDpbpkY+L0Hwxa3ki6kIVWLR51Tu699TXYfMHj0FghOLazc+L/r/6dGhxJx5pOeC04m/jkubQ==
   dependencies:
     "@babel/runtime" "^7.20.13"
@@ -7608,9 +7608,9 @@ gatsby-worker@^2.16.0:
     fs-extra "^11.2.0"
     signal-exit "^3.0.7"
 
-gatsby@^5.6.0:
+gatsby@5.16.1:
   version "5.16.1"
-  resolved "https://registry.npmjs.org/gatsby/-/gatsby-5.16.1.tgz"
+  resolved "https://registry.yarnpkg.com/gatsby/-/gatsby-5.16.1.tgz#7851b2cba91f3549eaba3cdc06ad3b939f89bb59"
   integrity sha512-SwwQQBM2F9ze7jI2tlZzw1spppL036x8TQ9+/0MaRlGlc7qVaUYm1jUvaH4Nge0ck4tS9VFwB0MROBxlNed+WQ==
   dependencies:
     "@babel/code-frame" "^7.18.6"
