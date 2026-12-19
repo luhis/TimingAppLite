@@ -1,7 +1,8 @@
 /** @jest-environment node */
 
-import type { SourceNodesArgs } from "gatsby";
-import { sourceNodes } from "./gatsby-node";
+import type { CreateWebpackConfigArgs, SourceNodesArgs } from "gatsby";
+import type { Configuration } from "webpack";
+import { onCreateWebpackConfig, sourceNodes } from "./gatsby-node";
 import {
   fetchAllCompetitions,
   fetchCompetitionSiteName,
@@ -21,6 +22,40 @@ jest.mock("./src/lib/retryWithBackoff", () => ({
     signal: AbortSignal,
   ) => fetchFn(signal),
 }));
+
+test("places the exact React compatibility alias before Gatsby's Preact aliases", () => {
+  const replaceWebpackConfig = jest.fn<void, [Configuration]>();
+  const config = {
+    context: "/site",
+    resolve: {
+      alias: {
+        react: "preact/compat",
+        "react/jsx-runtime": "preact/jsx-runtime",
+      },
+    },
+  };
+
+  void onCreateWebpackConfig!(
+    {
+      actions: { replaceWebpackConfig },
+      getConfig: () => config,
+    } as unknown as CreateWebpackConfigArgs,
+    { plugins: [] },
+    () => {},
+  );
+
+  const updated = replaceWebpackConfig.mock.calls[0]![0];
+  expect(Object.keys(updated.resolve!.alias!)).toEqual([
+    "react$",
+    "react",
+    "react/jsx-runtime",
+  ]);
+  expect(updated.resolve!.alias).toEqual({
+    "react$": "/site/preact-compat.cjs",
+    react: "preact/compat",
+    "react/jsx-runtime": "preact/jsx-runtime",
+  });
+});
 
 test("creates mappings for successful site lookups and continues after failures", async () => {
   const backendUrl = jest.replaceProperty(process, "env", {

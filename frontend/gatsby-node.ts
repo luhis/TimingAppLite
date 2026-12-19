@@ -1,4 +1,6 @@
 import type { GatsbyNode } from "gatsby";
+import { resolve } from "path";
+import type { Configuration } from "webpack";
 
 import {
   EVENT_COMPETITION_ID,
@@ -8,6 +10,23 @@ import {
   fetchEventLeaderboard,
 } from "./src/lib/leaderboardApi";
 import { retryWithBackoff } from "./src/lib/retryWithBackoff";
+
+export const onCreateWebpackConfig: GatsbyNode["onCreateWebpackConfig"] = ({
+  actions,
+  getConfig,
+}) => {
+  const config = (getConfig as () => Configuration)();
+  actions.replaceWebpackConfig({
+    ...config,
+    resolve: {
+      ...config.resolve,
+      alias: {
+        "react$": resolve(config.context ?? process.cwd(), "preact-compat.cjs"),
+        ...config.resolve?.alias,
+      },
+    },
+  });
+};
 
 const BUILD_FETCH_MAX_RETRIES = 3;
 const BUILD_FETCH_BASE_DELAY_MS = 5000;
