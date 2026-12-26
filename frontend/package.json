@@ -67,7 +67,7 @@
     "jest-environment-jsdom": "30.5.2",
     "jiti": "2.7.0",
     "prettier": "3.10.3",
-    "ts-jest": "29.4.15",
+    "ts-jest": "29.4.16",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   }
 }
