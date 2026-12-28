@@ -6509,17 +6509,17 @@ eslint-plugin-import@^2.27.5:
     string.prototype.trimend "^1.0.9"
     tsconfig-paths "^3.15.0"
 
-eslint-plugin-jest-dom@5.12.5:
-  version "5.12.5"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-jest-dom/-/eslint-plugin-jest-dom-5.12.5.tgz#7c1e371f91cf56edc3ef547159190f17944b737c"
-  integrity sha512-h+mZZotpo4YFb/GxjNV+DFOEKoQFPd8E/jbtk3KyFYIYVhKWN0rK63tcQtd5i3kojYc3yn8wPGozq7Bt0dlGCA==
+eslint-plugin-jest-dom@5.12.6:
+  version "5.12.6"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-jest-dom/-/eslint-plugin-jest-dom-5.12.6.tgz#d3662d136a075af31967f2cd3c1d3844d49f2a7b"
+  integrity sha512-41jUhXv+MWUj/W1zDwN9SMImN9CFwMzdb1YwkN1OrFV+w3ufL58t/Dk5zDgnKhcVZF36HdGC6EV7ileUlt9ZfQ==
   dependencies:
     requireindex "^1.2.0"
 
-eslint-plugin-jest@29.18.3:
-  version "29.18.3"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-jest/-/eslint-plugin-jest-29.18.3.tgz#4e8d8873147a743fc6c919cfcfaa9e1a489eb2d6"
-  integrity sha512-XO6gTY6cy2u3/loe9efN1g5bvJ95nBZZQGCmQDh1wNetHeLIpmNUxAlqNR4w/KZZgv2iV5EdfdV37XvQCBlK1w==
+eslint-plugin-jest@29.18.14:
+  version "29.18.14"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-jest/-/eslint-plugin-jest-29.18.14.tgz#0ae9789b6065ede88326247474e7891920cc5569"
+  integrity sha512-7bStHRD9gWiGFPrGh4JxQ9A1xxAuuUU3/60rfEUJETWeuwFQVmJYAaDHaLPFVThMv0offi9ks29k8zrUQKuB6w==
   dependencies:
     "@typescript-eslint/utils" "^8.0.0"
 
